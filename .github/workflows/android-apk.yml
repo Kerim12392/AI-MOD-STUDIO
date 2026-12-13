@@ -3,58 +3,7 @@ name: Build AI MOD STUDIO APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
-
-permissions:
-  contents: read
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '8.9'
-
-      - name: Build APK
-        run: gradle --no-daemon assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: AI-MOD-STUDIO-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-git add .github/workflows/android-apk.yml
-git commit -m "Fix Android SDK setup"
-git push
-cd ~/storage/downloads/AI-MOD-STUDIO
-
-cat > .github/workflows/android-apk.yml <<'EOF'
-name: Build AI MOD STUDIO APK
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [ "main" ]
+    branches: [main]
 
 permissions:
   contents: read
@@ -70,13 +19,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK packages
+      - name: Install Android SDK
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
