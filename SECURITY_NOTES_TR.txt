@@ -1,0 +1,12 @@
+Güvenlik notları — AI MOD STUDIO 0.5.0
+
+- AI tarafından üretilen kod otomatik çalıştırılmaz veya derlenmez.
+- ZIP dışa aktarma yalnızca sınırlı sayıda bağıl dosya yolunu kabul eder; mutlak yol, .., ., ters eğik çizgi, iki nokta ve NUL karakterli yollar reddedilir.
+- ZIP içe aktarma 10 MB sıkıştırılmış dosya, 100 dosya, tek metin dosyası 350 KB, toplam metin 2.2 MB ve toplam açılmış veri 20 MB sınırları kullanır. 8 MB üzerindeki tek ZIP girdisi reddedilir. Binary ve geçersiz UTF-8 dosyaları ile .git, Library, Temp, obj, Build, bin ve __MACOSX klasörleri atlanır.
+- ZIP dışa aktarmada yinelenen dosya yolları reddedilir; yol taşması, mutlak yollar ve riskli karakterler kabul edilmez. Dosya seçimi sırasında o anki düzenleme otomatik kaydedilir.
+- AI proje düzenleme ve inceleme bağlamında .env/credentials/secrets, özel anahtar ve sertifika dosyaları atlanır; yaygın API anahtarı, token ve parola atamaları maskelenir. Bu tarama kusursuz değildir; kullanıcı proje dosyalarını göndermeden önce denetlemelidir.
+- API adresi HTTPS olmak zorundadır.
+- API anahtarı kalıcı kaydedilmez; uygulama oturumu boyunca bellektedir.
+- Harici oyunlara izinsiz kod enjeksiyonu, anti-cheat aşma, çevrimiçi hile veya hesap/veri erişimi özellikleri yoktur.
+- GitHub Actions ve Unity lisans sırlarını kaynak dosyalara koyma. Yalnızca GitHub Secrets kullan.
+- Proje kodlarını dışa aktarmadan ve kendi oyununda derlemeden önce gözden geçir.

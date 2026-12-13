@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090711">
+<title>AI MOD STUDIO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div class="logo">✦</div>
+  <div class="brand-wrap"><div class="brand">AI MOD <span>STUDIO</span></div><div class="tagline">GAME & MOD DEVELOPMENT LAB</div></div>
+  <button class="settings-shortcut" data-page="settings" aria-label="Ayarlar">⚙</button>
+</header>
+
+<section id="home" class="page active">
+  <main class="home-content">
+    <div class="hero">
+      <div class="eyebrow">YOUR CREATIVE AI WORKSPACE</div>
+      <h1>Fikrini <span>oyuna</span><br>ve projeye dönüştür.</h1>
+      <p>AI ile konuş, oyun projeleri oluştur, kendi projelerine mod menü tasarla ve dosyalarını dışa aktar.</p>
+      <button class="primary" data-page="chat">✦ AI ile konuş</button>
+      <div class="hero-glow"></div>
+    </div>
+
+    <div class="section-title"><div><h2>Stüdyo</h2><p>Bir çalışma alanı seç</p></div><span class="live-pill">● READY</span></div>
+    <div class="feature-grid">
+      <button class="feature-card" data-page="chat"><span class="feature-icon purple">✦</span><b>AI Sohbet</b><small>Fikir, kod ve hata desteği</small></button>
+      <button class="feature-card" data-page="game"><span class="feature-icon">🎮</span><b>Oyun oluştur</b><small>Unity + Godot projeleri</small></button>
+      <button class="feature-card" data-page="mods"><span class="feature-icon">◈</span><b>Mod menü yap</b><small>Kendi oyunlarına arayüz</small></button>
+      <button class="feature-card" data-page="workspace"><span class="feature-icon">🛠</span><b>Proje Atölyesi</b><small>Dosya düzenle, AI ile geliştir</small></button>
+      <button class="feature-card" data-page="projects"><span class="feature-icon">▣</span><b>Projelerim</b><small>Üretilen proje kayıtları</small></button>
+      <button class="feature-card" data-page="build"><span class="feature-icon">⬇</span><b>APK merkezi</b><small>Derleme ve dışa aktarma</small></button>
+      <button class="feature-card" data-page="settings"><span class="feature-icon">⚙</span><b>AI ayarları</b><small>Model ve bağlantı</small></button>
+    </div>
+
+    <div class="info-card"><div class="info-icon">✧</div><div><b>Geliştirme atölyesi</b><p>Projeni ZIP olarak içe aktar, dosyaları düzenle, AI'dan yeni özellik veya hata düzeltmesi iste ve güncel sürümü yeniden dışa aktar. Kodlar otomatik çalıştırılmaz.</p></div></div>
+    <div class="mini-stats"><div><b>02</b><span>Oyun motoru</span></div><div><b>AI</b><span>Model destekli</span></div><div><b>ZIP</b><span>Dosya dışa aktarımı</span></div></div>
+  </main>
+</section>
+
+<section id="chat" class="page">
+  <header class="subhead"><button class="back" data-page="home">‹</button><div><b>AI Sohbet</b><small id="chatModelStatus">Model bağlantısı kontrol ediliyor</small></div><button class="clear-chat" id="clearChat">Temizle</button></header>
+  <div class="chat-top-note">Oyun geliştirme, programlama, tasarım ve genel sorular için AI asistanı.</div>
+  <div id="messages" class="messages">
+    <div class="bubble assistant"><b>AI MOD STUDIO</b><br>Selam! Bir oyun fikri, kod sorunu veya mod arayüzü hakkında konuşabiliriz. Önce Ayarlar bölümünde çevrimiçi bir model seç.</div>
+  </div>
+  <div class="suggestions"><button class="suggestion" data-prompt="Bana özgün bir 2D mobil oyun fikri bul ve mekaniklerini tasarla.">🎮 Oyun fikri</button><button class="suggestion" data-prompt="Godot'ta çalışan basit bir karakter hareket scripti yaz ve açıkla.">⌘ Kod yaz</button><button class="suggestion" data-prompt="Unity için kendi oyunumda kullanacağım ayar menüsü tasarla.">◈ Menü tasarla</button></div>
+  <div class="composer"><textarea id="chatInput" rows="1" placeholder="Mesajını yaz..."></textarea><button id="sendChat">➤</button></div>
+  <div class="tiny-note">AI yanıtları seçilen modelin kapasitesine ve servis durumuna bağlıdır.</div>
+</section>
+
+<section id="game" class="page">
+  <header class="subhead"><button class="back" data-page="home">‹</button><div><b>AI Oyun Oluşturucu</b><small>Unity + Godot</small></div></header>
+  <main class="form-content">
+    <div class="large-mark">🎮</div><h2>Yeni oyun projesi</h2><p>Oyununu anlat. AI proje dosyaları üretir ve ZIP paketi olarak kaydeder.</p>
+    <label>Oyun motoru</label><div class="segmented" id="gameEngine"><button class="selected" data-value="godot">Godot</button><button data-value="unity">Unity</button></div>
+    <label>Oyun adı</label><input id="gameName" placeholder="Örn. Shadow Runner">
+    <label>Oyun türü</label><input id="gameType" placeholder="Örn. 2D platform, korku, yarış">
+    <label>Oyun fikrin ve mekanikler</label><textarea id="gameIdea" class="big-input" placeholder="Karakter, hedef, düşmanlar, harita, kontroller ve istediğin özellikleri anlat..."></textarea>
+    <button class="primary full" id="generateGame">✦ AI ile oyun projesi oluştur</button>
+    <div id="gameStatus" class="result-status">AI yanıtından proje dosyaları oluşturulur. Büyük oyunlar için birkaç kez geliştirme istemen gerekebilir.</div>
+  </main>
+</section>
+
+<section id="mods" class="page">
+  <header class="subhead"><button class="back" data-page="home">‹</button><div><b>AI Mod Menü Oluşturucu</b><small>Kendi oyunların ve izinli modlama</small></div></header>
+  <main class="form-content">
+    <div class="large-mark">◈</div><h2>Mod menünü tasarla</h2><p>Kendi oyununa veya resmî mod desteği olan projeye ekleyebileceğin bir arayüz oluştur.</p>
+    <label>Oyun motoru</label><div class="segmented" id="modEngine"><button class="selected" data-value="godot">Godot</button><button data-value="unity">Unity</button></div>
+    <label>Menü adı</label><input id="modName" placeholder="Örn. Neon Control Panel">
+    <label>Menü görünümü</label><div class="segmented" id="modStyle"><button class="selected" data-value="purple">Mor neon</button><button data-value="red">Kırmızı</button><button data-value="blue">Mavi</button></div>
+    <label>İstediğin özellikler</label><textarea id="modIdea" class="big-input" placeholder="Açılır pencere, sekmeler, ses ayarı, hassasiyet ayarı, FPS göstergesi, aç/kapat anahtarları..."></textarea>
+    <button class="primary full" id="generateMod">✦ AI ile mod menü oluştur</button>
+    <div id="modStatus" class="result-status">Kendi projen için menü UI'si ve ayar bileşenleri üretir.</div>
+    <div class="safe-note">Üçüncü taraf oyunların korumalarını aşan, hile enjekte eden veya başkasının hesabına/verisine erişen özellikler desteklenmez.</div>
+  </main>
+</section>
+
+<section id="workspace" class="page">
+  <header class="subhead"><button class="back" data-page="home">‹</button><div><b>Proje Atölyesi</b><small>Dosyalarını incele ve geliştir</small></div></header>
+  <main class="form-content">
+    <div class="workspace-head"><div class="large-mark">🛠</div><div><h2 id="workspaceName">Henüz proje açılmadı</h2><p id="workspaceMeta">Yeni proje oluştur veya mevcut proje ZIP dosyanı içe aktar.</p></div></div>
+    <div class="workspace-actions"><button class="outline" id="importProject">＋ ZIP içe aktar</button><button class="outline" id="exportProject">↓ ZIP dışa aktar</button></div>
+    <div id="workspaceStatus" class="result-status">Bir oyun oluştur veya ZIP proje dosyanı içe aktar.</div>
+    <div class="workspace-empty" id="workspaceEmpty">
+      <b>Çalışma alanın hazır</b><p>Oluşturduğun projeler burada açılır. Başka bir projeyi de ZIP olarak içe aktarabilirsin.</p>
+      <button class="primary full" data-page="game">İlk oyun projemi oluştur</button>
+    </div>
+    <div id="workspaceEditor" hidden>
+      <label>Proje dosyaları</label><div id="workspaceFiles" class="workspace-files"></div>
+      <div class="editor-title"><b id="editorFileName">Dosya seç</b><button class="outline small-btn" id="saveFile">Dosyayı kaydet</button></div>
+      <textarea id="fileEditor" class="code-editor" spellcheck="false" autocapitalize="off" placeholder="Bir dosya seç..."></textarea>
+      <label>AI'ya ne yaptırmak istiyorsun?</label>
+      <textarea id="workspacePrompt" class="big-input" placeholder="Örn. Oyuna ana menü ekle, mobil kontrolleri düzelt, düşman yapay zekâsı oluştur veya bu hatayı çöz..."></textarea>
+      <div class="workspace-actions"><button class="primary" id="improveProject">✦ AI ile geliştir</button><button class="outline" id="reviewProject">⌕ Kodları kontrol et</button></div>
+      <div class="safe-note">AI'nın değiştirdiği kodları dışa aktarmadan önce kontrol et. Bu atölye kodları cihazda derlemez veya çalıştırmaz.</div>
+    </div>
+  </main>
+</section>
+
+<section id="projects" class="page">
+  <header class="subhead"><button class="back" data-page="home">‹</button><div><b>Projelerim</b><small>Son oluşturulanlar</small></div></header>
+  <main class="form-content"><h2>Proje geçmişi</h2><p>Burada oluşturduğun ZIP paketlerinin kayıtları görünür. Dosyalar seçtiğin konuma kaydedilir.</p><div id="projectList" class="project-list"><div class="empty-state">Henüz proje yok.<br>İlk oyununu veya mod menünü oluştur.</div></div></main>
+</section>
+
+<section id="settings" class="page">
+  <header class="subhead"><button class="back" data-page="home">‹</button><div><b>AI Ayarları</b><small>Model bağlantısını yönet</small></div></header>
+  <main class="form-content">
+    <div class="large-mark">✦</div><h2>AI sağlayıcısı</h2><p>Varsayılan servis AI Horde'dur. Gönüllü bilgisayarlardaki modellere bağlanır; model ve bekleme sırası zamanla değişebilir.</p>
+    <label>OpenAI uyumlu API adresi</label><input id="apiBase" value="https://oai.aihorde.net/v1" autocapitalize="off">
+    <label>API anahtarı (isteğe bağlı)</label><input id="apiKey" type="password" placeholder="Boş bırakırsan anonim anahtar kullanılır">
+    <div class="key-note">Anahtar yalnızca uygulama açıkken bellekte tutulur; ayarlara kaydedilmez. Anonim erişimin önceliği daha düşüktür.</div>
+    <label>Model</label><select id="modelSelect"><option value="">Önce modelleri yenile</option></select>
+    <button class="outline full" id="refreshModels">↻ Kullanılabilir modelleri getir</button>
+    <button class="primary full" id="saveSettings">Ayarları kaydet</button>
+    <div id="settingsStatus" class="result-status">AI bağlantısı için internet gerekir. Ücretsiz servislerde kota ve bekleme olabilir.</div>
+    <div class="safe-note">Model sağlayıcısına gizli parola, API anahtarı veya kişisel belge göndermemelisin.</div>
+  </main>
+</section>
+
+<section id="build" class="page">
+  <header class="subhead"><button class="back" data-page="home">‹</button><div><b>APK Merkezi</b><small>Android paket oluşturma</small></div></header>
+  <main class="form-content">
+    <div class="large-mark">⬇</div><h2>APK üretimi</h2><p>AI MOD STUDIO kaynak kodunu ve oluşturduğun oyun projelerini APK'ya dönüştürme akışı.</p>
+    <div class="build-card"><span class="build-icon">📱</span><div><b>AI MOD STUDIO APK</b><small>GitHub Actions ile bulutta derlenir</small></div><span class="state">Hazır kaynak</span></div>
+    <div class="build-card"><span class="build-icon">🟩</span><div><b>Godot oyun APK'sı</b><small>Üretilen projeye Android export workflow eklenir</small></div><span class="state">Proje bazlı</span></div>
+    <div class="build-card"><span class="build-icon">🟦</span><div><b>Unity oyun APK'sı</b><small>Unity Android Build Support ve lisans kurulumu gerekir</small></div><span class="state">Ek kurulum</span></div>
+    <div class="steps"><b>AI MOD STUDIO APK alma</b><ol><li>Bu kaynak paketini GitHub deposuna yükle.</li><li>Actions sekmesini aç.</li><li>“Build AI MOD STUDIO APK” iş akışını çalıştır.</li><li>Çalışma tamamlanınca Artifacts içinden debug APK'yı indir.</li></ol></div>
+    <div class="steps"><b>Godot oyun APK'sı</b><p>Oyun ZIP paketinde Android export iş akışı ve talimatlar bulunur. GitHub'a yükleyip Actions üzerinden debug APK derleyebilirsin. Android export için Godot export preset ve şablonları gerekir.</p></div>
+    <div class="steps"><b>Unity oyun APK'sı</b><p>Unity projesi üretilebilir; Android APK derlemesi için Unity Editor, Android Build Support ve geçerli Unity lisans kurulumu gerekir. Bunlar olmadan APK üretilmiş gibi gösterilmez.</p></div>
+    <div class="safe-note">Bu paket APK'yı bu sohbet içinde derlemiş değildir. GitHub Actions iş akışı kaynak projeyi bulutta derlemek üzere hazırlanmıştır.</div>
+  </main>
+</section>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home"><span>⌂</span>Ana sayfa</button>
+  <button class="nav-item" data-page="chat"><span>✦</span>AI</button>
+  <button class="nav-item" data-page="game"><span>🎮</span>Oyun</button>
+  <button class="nav-item" data-page="mods"><span>◈</span>Mod</button>
+  <button class="nav-item" data-page="workspace"><span>🛠</span>Atölye</button>
+</nav>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
